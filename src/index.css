@@ -56,7 +56,7 @@ html, body {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 62% 50%, rgba(7, 18, 42, 0.14) 0%, rgba(4, 10, 26, 0.42) 100%);
+  background: linear-gradient(90deg, rgba(4, 10, 26, 0.02) 0%, rgba(4, 10, 26, 0.18) 45%, rgba(4, 10, 26, 0.34) 100%);
   pointer-events: none;
   z-index: 1;
 }
@@ -177,14 +177,19 @@ html, body {
 .cidades-brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   margin-bottom: 6px;
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
+  padding: 6px 20px 6px 12px;
+  border-radius: 999px;
+  background: rgba(8, 22, 54, 0.68);
+  border: 1.5px solid rgba(96, 165, 250, 0.45);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
 }
 
 .cidades-logo-img-wrap {
-  width: 54px;
-  height: 54px;
+  width: 46px;
+  height: 46px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -194,16 +199,16 @@ html, body {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.6));
+  filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.65));
 }
 
 .cidades-logo-text {
   font-family: var(--font-display);
-  font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
   font-weight: 700;
   color: #ffffff;
   letter-spacing: 0.5px;
-  text-shadow: 0 2px 12px rgba(56, 189, 248, 0.55);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
 }
 
 /* =========================================================
@@ -211,43 +216,98 @@ html, body {
    ========================================================= */
 .home-hero-panel {
   text-align: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .cidades-3d-title-block {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  line-height: 0.96;
-  margin: 4px 0 8px;
-  padding: 10px 22px;
-  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.75));
+  justify-content: center;
+  width: 100%;
+  max-width: 580px;
+  margin: 0 0 8px;
+  padding: 6px 12px;
+  border-radius: 28px;
+  background: radial-gradient(ellipse at center, rgba(6, 28, 48, 0.58) 0%, rgba(6, 28, 48, 0) 74%);
 }
 
-.title-3d-gold {
-  font-family: var(--font-display);
-  font-size: clamp(2.1rem, 3.8vw, 3.3rem);
-  font-weight: 700;
-  background: linear-gradient(180deg, #fef08a 0%, #facc15 55%, #eab308 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 2px #14532d;
-  paint-order: stroke fill;
-  text-shadow: 0 4px 0 #14532d;
-  margin-bottom: 2px;
+.cidades-3d-title-svg {
+  width: 100%;
+  height: auto;
+  max-height: 215px;
+  overflow: visible;
+  display: block;
 }
 
-.title-3d-green {
-  font-family: var(--font-display);
-  font-size: clamp(2.55rem, 4.9vw, 4.35rem);
+.svg-title-gold-extrude,
+.svg-title-gold-main {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: 62px;
   font-weight: 700;
   letter-spacing: 1px;
-  background: linear-gradient(180deg, #dcfce7 0%, #86efac 40%, #22c55e 85%, #15803d 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 3px #064e3b;
+  stroke-linejoin: round;
+  stroke-linecap: round;
   paint-order: stroke fill;
-  text-shadow: 0 5px 0 #064e3b;
+}
+
+.svg-title-gold-extrude {
+  fill: #052e16;
+  stroke: #052e16;
+  stroke-width: 16px;
+}
+
+.svg-title-gold-main {
+  fill: url(#goldTitleGrad);
+  stroke: #14532d;
+  stroke-width: 13px;
+}
+
+.svg-title-green-extrude,
+.svg-title-green-main {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: 86px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  paint-order: stroke fill;
+}
+
+.svg-title-green-extrude {
+  fill: #022c22;
+  stroke: #022c22;
+  stroke-width: 20px;
+}
+
+.svg-title-green-main {
+  fill: url(#greenTitleGrad);
+  stroke: #064e3b;
+  stroke-width: 16px;
+}
+
+.svg-title-subgreen-extrude,
+.svg-title-subgreen-main {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: 74px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  paint-order: stroke fill;
+}
+
+.svg-title-subgreen-extrude {
+  fill: #022c22;
+  stroke: #022c22;
+  stroke-width: 18px;
+}
+
+.svg-title-subgreen-main {
+  fill: url(#greenTitleGrad);
+  stroke: #064e3b;
+  stroke-width: 15px;
 }
 
 .title-3d-green.smaller {
@@ -1226,8 +1286,6 @@ html, body {
 
 .question-modal-card {
   width: min(560px, 92vw);
-  margin-left: auto;
-  margin-right: clamp(20px, 6vw, 90px);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1422,13 +1480,14 @@ html, body {
 }
 
 .feedback-ill-wrap {
-  width: 160px;
-  height: 120px;
-  border-radius: 14px;
+  width: 210px;
+  height: 145px;
+  border-radius: 16px;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
 }
 
 .feedback-ill-img {
@@ -1490,26 +1549,43 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
 }
 
 .puzzle-3col-showcase {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: 6px;
   padding: 8px;
   border-radius: 20px;
-  background: rgba(8, 22, 52, 0.85);
+  background: rgba(8, 22, 52, 0.9);
   border: 2.5px solid #38bdf8;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
 }
 
 .puzzle-piece-frame {
-  aspect-ratio: 1 / 1.05;
-  border-radius: 14px;
+  position: relative;
+  aspect-ratio: 1 / 1.15;
+  border-radius: 12px;
   overflow: hidden;
-  border: 2px solid rgba(147, 197, 253, 0.7);
+  border: 2px solid rgba(147, 197, 253, 0.85);
   background: #0f172a;
+}
+
+.puzzle-piece-frame::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: rgba(147, 197, 253, 0.75);
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.6);
+  pointer-events: none;
 }
 
 .puzzle-piece-img {

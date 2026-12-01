@@ -1043,6 +1043,8 @@ export default function App() {
   } else if (screen === 'playing') {
     if (activeEvent?.type === 'acao') {
       activeBg = '/assets/scene_question.jpg';
+    } else if (activeEvent?.type === 'card_feedback') {
+      activeBg = '/assets/scene_setup.jpg';
     } else {
       activeBg = '/assets/scene_board_bg.jpg';
     }
@@ -1114,10 +1116,86 @@ export default function App() {
           <div className="right-hero-column">
             <AstroLearnBrandLogo />
 
-            <div className="cidades-3d-title-block">
-              <div className="title-3d-gold">Trilha das</div>
-              <div className="title-3d-green">CIDADES</div>
-              <div className="title-3d-green">INTELIGENTES</div>
+            <div className="cidades-3d-title-block" aria-label="Trilha das Cidades Inteligentes">
+              <svg
+                viewBox="0 0 680 250"
+                className="cidades-3d-title-svg"
+                role="img"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="goldTitleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#fef9c3" />
+                    <stop offset="45%" stopColor="#fde047" />
+                    <stop offset="100%" stopColor="#f59e0b" />
+                  </linearGradient>
+                  <linearGradient id="greenTitleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#ffffff" />
+                    <stop offset="30%" stopColor="#bbf7d0" />
+                    <stop offset="70%" stopColor="#4ade80" />
+                    <stop offset="100%" stopColor="#16a34a" />
+                  </linearGradient>
+                  <filter id="titleDropShadow" x="-15%" y="-15%" width="130%" height="140%">
+                    <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#021024" floodOpacity="0.85" />
+                  </filter>
+                </defs>
+
+                <g filter="url(#titleDropShadow)">
+                  {/* LINHA 1: Trilha das */}
+                  <text
+                    x="340"
+                    y="64"
+                    textAnchor="middle"
+                    className="svg-title-gold-extrude"
+                  >
+                    Trilha das
+                  </text>
+                  <text
+                    x="340"
+                    y="58"
+                    textAnchor="middle"
+                    className="svg-title-gold-main"
+                  >
+                    Trilha das
+                  </text>
+
+                  {/* LINHA 2: CIDADES */}
+                  <text
+                    x="340"
+                    y="148"
+                    textAnchor="middle"
+                    className="svg-title-green-extrude"
+                  >
+                    CIDADES
+                  </text>
+                  <text
+                    x="340"
+                    y="140"
+                    textAnchor="middle"
+                    className="svg-title-green-main"
+                  >
+                    CIDADES
+                  </text>
+
+                  {/* LINHA 3: INTELIGENTES */}
+                  <text
+                    x="340"
+                    y="226"
+                    textAnchor="middle"
+                    className="svg-title-subgreen-extrude"
+                  >
+                    INTELIGENTES
+                  </text>
+                  <text
+                    x="340"
+                    y="218"
+                    textAnchor="middle"
+                    className="svg-title-subgreen-main"
+                  >
+                    INTELIGENTES
+                  </text>
+                </g>
+              </svg>
             </div>
 
             <p className="home-hero-subtitle">
@@ -1476,7 +1554,7 @@ export default function App() {
         {/* =======================================================
             PAINEL 6: TABULEIRO 3D EM ESPIRAL + DADO 3D + BARRA DE 4 JOGADORES
            ======================================================= */}
-        {screen === 'playing' && (
+        {screen === 'playing' && !activeEvent && (
           <div className="playing-stage-container">
             <div className="board-and-dice-row">
               {/* Tabuleiro Espiral 3D Central com Peões posicionados nas 20 casas */}
@@ -1598,10 +1676,10 @@ export default function App() {
         )}
 
         {/* =======================================================
-            PAINEL 7: MODAL DE PERGUNTA (A, B, C + Botão Confirmar)
+            PAINEL 7: TELA DE PERGUNTA (Mascote Pensando à Esquerda + Card à Direita)
            ======================================================= */}
         {screen === 'playing' && activeEvent?.type === 'acao' && (
-          <div className="event-overlay-backdrop">
+          <div className="right-hero-column">
             <div className="dark-glass-panel question-modal-card">
               <div className="question-modal-header">
                 <div className="q-header-left">
@@ -1609,7 +1687,7 @@ export default function App() {
                   <span>Pergunta • {activeEvent.playerName}</span>
                 </div>
                 <span className="q-header-counter">
-                  +{activeEvent.card.creditos} Créditos
+                  {(currentPlayer.turns || 1)}/4
                 </span>
               </div>
 
@@ -1649,10 +1727,10 @@ export default function App() {
         )}
 
         {/* =======================================================
-            PAINEL 8: MODAL DE CARTA DE AÇÃO (Verde) OU OPS! (Vermelho)
+            PAINEL 8: CARTA DE AÇÃO (Verde) OU OPS! (Vermelho)
            ======================================================= */}
         {screen === 'playing' && activeEvent?.type === 'card_feedback' && (
-          <div className="event-overlay-backdrop">
+          <div className="center-stage-wrap">
             <div
               className={`action-feedback-frame ${
                 activeEvent.isPositive ? 'positive-frame' : 'negative-frame'
